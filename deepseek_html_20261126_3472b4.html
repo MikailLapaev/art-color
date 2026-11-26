@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ART-COLOR — каталог красок и материалов</title>
+<meta name="description" content="ART-COLOR: каталог лакокрасочных материалов, грунтовок, герметиков и инструмента в Саратове.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   БАЗА
+   ============================================================ */
+:root{
+  --bg:#ffffff;
+  --ink:#111111;
+  --muted:#777777;
+  --line:#E8E8E8;
+  --pad:clamp(16px,4vw,48px);
+  --container:1360px;
+  --hdr:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 16px)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:15px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--pad)}
+
+/* ============================================================
+   ШАПКА
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:var(--hdr);gap:24px;
+}
+.logo{
+  font-family:'Inter',sans-serif;
+  font-size:1rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap;
+}
+.logo span{font-weight:400;color:var(--muted)}
+
+.main-nav{display:flex;gap:28px}
+.main-nav a{
+  font-size:.82rem;font-weight:500;letter-spacing:.02em;
+  color:var(--muted);transition:color .2s;
+  white-space:nowrap;
+}
+.main-nav a:hover{color:var(--ink)}
+
+.header-actions{display:flex;align-items:center;gap:2px}
+.icon-btn{
+  width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:0;position:relative;
+  transition:background-color .2s;
+}
+.icon-btn:hover{background:#f4f4f4}
+.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cart-badge{
+  position:absolute;top:3px;right:1px;min-width:17px;height:17px;padding:0 4px;
+  display:none;align-items:center;justify-content:center;
+  background:var(--ink);color:#fff;border-radius:9px;
+  font-size:.62rem;font-weight:700;
+}
+.cart-badge.is-visible{display:flex}
+
+/* ============================================================
+   ЗАГОЛОВОК СТРАНИЦЫ
+   ============================================================ */
+.page-head{
+  padding-block:clamp(32px,5vw,64px) clamp(24px,3vw,40px);
+  border-bottom:1px solid var(--line);
+}
+.page-head h1{
+  font-size:clamp(2.2rem,5vw,3.6rem);
+  font-weight:600;
+  letter-spacing:-.04em;
+  line-height:1.05;
+  margin-bottom:12px;
+}
+.page-head p{
+  font-size:.9rem;
+  color:var(--muted);
+  max-width:520px;
+}
+
+/* ============================================================
+   ПАНЕЛЬ ФИЛЬТРОВ
+   ============================================================ */
+.toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:16px;
+  padding-block:18px;
+  border-bottom:1px solid var(--line);
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  min-height:34px;padding:0 14px;display:inline-flex;align-items:center;
+  border:1px solid var(--line);border-radius:0;
+  font-size:.78rem;font-weight:500;letter-spacing:.02em;
+  color:var(--muted);
+  transition:border-color .2s,color .2s,background-color .2s;
+}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.tools{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  margin-left:auto;
+}
+.search{position:relative}
+.search input{
+  width:220px;min-height:36px;padding:0 12px 0 34px;
+  border:1px solid var(--line);border-radius:0;
+  font-size:.82rem;background:#fff;
+  transition:border-color .2s;
+}
+.search input:focus{outline:none;border-color:var(--ink)}
+.search svg{
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:1.5;
+  pointer-events:none;
+}
+.sort{
+  min-height:36px;padding:0 32px 0 12px;
+  border:1px solid var(--line);border-radius:0;
+  font-size:.82rem;background:#fff;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23777' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+  cursor:pointer;
+}
+.sort:focus{outline:none;border-color:var(--ink)}
+
+/* ============================================================
+   СЕТКА ТОВАРОВ (Console-стиль)
+   ============================================================ */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-left:1px solid var(--line);
+  border-top:1px solid var(--line);
+}
+.card{
+  position:relative;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:#fff;
+  display:flex;flex-direction:column;
+  transition:background-color .2s;
+}
+.card:hover{background:#fafafa}
+
+.card__media{
+  position:relative;
+  aspect-ratio:1;
+  overflow:hidden;
+  background:#f4f4f2;
+}
+.card__media .ph{
+  position:absolute;inset:0;
+  background-color:var(--g2,#d5d5d5);
+  background-image:
+    radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.5), transparent 60%),
+    linear-gradient(135deg,var(--g1,#ececec),var(--g2,#d5d5d5));
+}
+.card__img{
+  position:absolute;inset:0;z-index:1;
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .6s cubic-bezier(.22,.61,.36,1);
+}
+.card:hover .card__img{transform:scale(1.03)}
+
+.fav{
+  position:absolute;top:10px;right:10px;z-index:3;
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  background:#fff;border:1px solid var(--line);border-radius:0;
+  transition:border-color .2s,background-color .2s;
+}
+.fav:hover{border-color:var(--ink)}
+.fav svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:1.4}
+.fav[aria-pressed="true"] svg{fill:var(--ink);stroke:var(--ink)}
+
+.card__body{
+  padding:14px clamp(14px,2.5vw,22px) clamp(18px,2.5vw,24px);
+  display:flex;flex-direction:column;flex:1;
+}
+.card__brand{
+  font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:4px;
+}
+.card__name{
+  font-size:clamp(.94rem,1.2vw,1.05rem);
+  font-weight:500;letter-spacing:-.01em;
+  line-height:1.3;margin-bottom:4px;
+}
+.card__spec{
+  font-size:.74rem;color:var(--muted);margin-bottom:16px;
+}
+.card__foot{
+  margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.price{
+  font-size:.9rem;font-weight:600;letter-spacing:-.01em;
+  white-space:nowrap;
+}
+.btn-add{
+  min-height:32px;padding:0 12px;
+  border:1px solid var(--line);border-radius:0;
+  font-size:.72rem;font-weight:500;letter-spacing:.02em;
+  background:#fff;
+  transition:background-color .2s,border-color .2s,color .2s;
+}
+.btn-add:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.empty{
+  grid-column:1/-1;padding:80px 24px;text-align:center;
+  color:var(--muted);font-size:.9rem;
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+
+/* ============================================================
+   ПОДВАЛ
+   ============================================================ */
+.footer{
+  padding-block:clamp(32px,5vw,64px) clamp(24px,3vw,40px);
+  border-top:1px solid var(--line);
+  margin-top:clamp(32px,5vw,64px);
+}
+.footer-inner{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;
+}
+.footer-brand .logo{margin-bottom:10px}
+.footer-brand p{font-size:.8rem;color:var(--muted);max-width:280px;line-height:1.5}
+.footer-col h4{
+  font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px;
+}
+.footer-col ul{display:grid;gap:6px}
+.footer-col a{font-size:.82rem;color:var(--muted);transition:color .2s}
+.footer-col a:hover{color:var(--ink)}
+.footer-bottom{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+  padding-top:24px;margin-top:32px;
+  border-top:1px solid var(--line);
+  font-size:.72rem;color:var(--muted);
+}
+
+/* ============================================================
+   КОРЗИНА
+   ============================================================ */
+.overlay{
+  position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.3);
+  opacity:0;visibility:hidden;
+  transition:opacity .25s,visibility .25s;
+}
+.overlay.is-open{opacity:1;visibility:visible}
+
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(400px,100%);
+  background:#fff;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.22,.61,.36,1);
+  visibility:hidden;
+}
+.drawer.is-open{transform:none;visibility:visible}
+.drawer__head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 20px;border-bottom:1px solid var(--line);
+}
+.drawer__head h2{font-size:1rem;font-weight:600;letter-spacing:-.01em}
+.drawer__body{flex:1;overflow-y:auto;padding:4px 20px}
+.drawer__foot{padding:16px 20px;border-top:1px solid var(--line)}
+
+.cart-item{
+  display:grid;grid-template-columns:60px 1fr auto;gap:12px;
+  padding:14px 0;border-bottom:1px solid var(--line);
+}
+.cart-item:last-child{border-bottom:0}
+.cart-item__thumb{
+  position:relative;width:60px;height:60px;overflow:hidden;background:#f4f4f2;
+}
+.cart-item__thumb .ph{
+  position:absolute;inset:0;
+  background-color:var(--g2,#d5d5d5);
+  background-image:linear-gradient(135deg,var(--g1,#ececec),var(--g2,#d5d5d5));
+}
+.cart-item__thumb img{
+  position:absolute;inset:0;z-index:1;
+  width:100%;height:100%;object-fit:cover;
+}
+.cart-item__name{font-size:.82rem;font-weight:500;line-height:1.3;margin-bottom:2px}
+.cart-item__spec{font-size:.7rem;color:var(--muted);margin-bottom:8px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line)}
+.qty button{width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.qty span{min-width:26px;text-align:center;font-size:.76rem;font-weight:500}
+.cart-item__price{font-size:.8rem;font-weight:600;white-space:nowrap}
+.cart-item__remove{display:block;margin-top:6px;padding:0;font-size:.68rem;color:var(--muted);text-decoration:underline}
+
+.cart-sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.cart-sum span{font-size:.82rem;color:var(--muted)}
+.cart-sum strong{font-size:1rem;font-weight:600}
+.cart-ship{font-size:.72rem;color:var(--muted);margin-bottom:14px}
+.btn-checkout{
+  width:100%;min-height:44px;
+  background:var(--ink);color:#fff;border:0;border-radius:0;
+  font-size:.82rem;font-weight:500;letter-spacing:.02em;
+  transition:opacity .2s;
+}
+.btn-checkout:hover{opacity:.8}
+.cart-empty{
+  padding:48px 0;text-align:center;color:var(--muted);font-size:.85rem;
+}
+
+/* ============================================================
+   МОБИЛЬНОЕ МЕНЮ
+   ============================================================ */
+.burger{display:none}
+.mobile-nav{
+  position:fixed;inset:0;z-index:90;background:#fff;
+  padding:20px var(--pad) 40px;display:flex;flex-direction:column;
+  transform:translateY(-100%);transition:transform .3s cubic-bezier(.22,.61,.36,1);
+  visibility:hidden;overflow-y:auto;
+}
+.mobile-nav.is-open{transform:none;visibility:visible}
+.mobile-nav__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.mobile-nav a{
+  display:block;padding:14px 0;
+  font-size:1.1rem;font-weight:500;letter-spacing:-.01em;
+  border-bottom:1px solid var(--line);
+}
+.mobile-nav__foot{margin-top:auto;padding-top:28px;font-size:.82rem;color:var(--muted);display:grid;gap:6px}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast{
+  position:fixed;left:50%;bottom:24px;z-index:110;
+  transform:translate(-50%,16px);
+  background:var(--ink);color:#fff;
+  padding:11px 20px;border-radius:0;
+  font-size:.8rem;font-weight:500;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .2s,transform .2s,visibility .2s;
+}
+.toast.is-open{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media (max-width:1024px){
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .main-nav{gap:20px}
+}
+
+@media (max-width:768px){
+  :root{--hdr:56px}
+  .main-nav{display:none}
+  .burger{display:inline-flex}
+  .header-inner{gap:12px}
+
+  .page-head h1{font-size:2rem}
+  .toolbar{gap:12px}
+  .tools{width:100%;margin-left:0}
+  .search{flex:1 1 100%}
+  .search input{width:100%}
+  .sort{width:100%}
+
+  .card__body{padding:12px 12px 16px}
+  .card__name{font-size:.86rem}
+  .card__spec{font-size:.7rem}
+  .card__foot{flex-direction:column;align-items:stretch;gap:6px}
+  .btn-add{width:100%;min-height:30px;font-size:.68rem}
+  .price{font-size:.82rem}
+
+  .footer-inner{flex-direction:column;gap:24px}
+}
+
+@media (max-width:480px){
+  .product-grid{grid-template-columns:1fr}
+  .page-head h1{font-size:1.7rem}
+  .chips{gap:4px}
+  .chip{min-height:30px;padding:0 11px;font-size:.72rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= ШАПКА ================= -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#">ART<span>—</span>COLOR</a>
+
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#catalog">Каталог</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" id="searchToggle" aria-label="Поиск">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+      <button class="icon-btn" type="button" data-open-cart aria-label="Корзина">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L20 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="icon-btn burger" type="button" id="burger" aria-label="Меню" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= ЗАГОЛОВОК ================= -->
+  <section class="page-head" id="catalog">
+    <div class="container">
+      <h1>Каталог</h1>
+      <p>Краски, грунтовки, герметики и малярный инструмент. Доставка по Саратову бесплатно при заказе от 3 000 ₽.</p>
+    </div>
+  </section>
+
+  <!-- ================= ФИЛЬТРЫ + СЕТКА ================= -->
+  <div class="container">
+
+    <div class="toolbar">
+      <div class="chips" id="catChips" role="group" aria-label="Категории">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">Все</button>
+        <button class="chip" type="button" data-cat="interior" aria-pressed="false">Внутренние</button>
+        <button class="chip" type="button" data-cat="exterior" aria-pressed="false">Наружные</button>
+        <button class="chip" type="button" data-cat="decorative" aria-pressed="false">Декоративные</button>
+        <button class="chip" type="button" data-cat="primer" aria-pressed="false">Грунтовки</button>
+        <button class="chip" type="button" data-cat="varnish" aria-pressed="false">Лаки</button>
+        <button class="chip" type="button" data-cat="sealant" aria-pressed="false">Герметики</button>
+        <button class="chip" type="button" data-cat="tools" aria-pressed="false">Инструмент</button>
+      </div>
+
+      <div class="tools">
+        <div class="search">
+          <label class="sr-only" for="searchInput">Поиск</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="searchInput" type="search" placeholder="Поиск">
+        </div>
+        <label class="sr-only" for="sortSelect">Сортировка</label>
+        <select class="sort" id="sortSelect">
+          <option value="pop">По популярности</option>
+          <option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+  </div>
+
+</main>
+
+<!-- ================= ПОДВАЛ ================= -->
+<footer class="footer" id="contacts">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="logo" href="#">ART<span>—</span>COLOR</a>
+        <p>Магазин и фабрика красок в Саратове. Производство, продажа, колеровка и малярные работы.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Каталог</h4>
+        <ul>
+          <li><a href="#catalog" data-cat="interior">Внутренние краски</a></li>
+          <li><a href="#catalog" data-cat="exterior">Наружные краски</a></li>
+          <li><a href="#catalog" data-cat="decorative">Декоративные покрытия</a></li>
+          <li><a href="#catalog" data-cat="primer">Грунтовки</a></li>
+          <li><a href="#catalog" data-cat="tools">Инструмент</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+78452666265">8 (8452) 66-62-65</a></li>
+          <li><a href="mailto:mail@art-color64.ru">mail@art-color64.ru</a></li>
+          <li>Саратов, ул. Соколовая, 320</li>
+          <li>Пн–Пт 9:00–18:00 · Сб 10:00–16:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2025</span> ART-COLOR</span>
+      <span>Политика конфиденциальности · Публичная оферта</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= СЛОИ ================= -->
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="drawer__head">
+    <h2 id="cartTitle">Корзина</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer__body" id="cartBody"></div>
+  <div class="drawer__foot" id="cartFoot"></div>
+</aside>
+
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Меню" aria-hidden="true">
+  <div class="mobile-nav__head">
+    <a class="logo" href="#">ART<span>—</span>COLOR</a>
+    <button class="icon-btn" type="button" data-close aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Мобильная навигация">
+    <ul>
+      <li><a href="#catalog" data-nav>Каталог</a></li>
+      <li><a href="#delivery" data-nav>Доставка</a></li>
+      <li><a href="#contacts" data-nav>Контакты</a></li>
+    </ul>
+  </nav>
+  <div class="mobile-nav__foot">
+    <span>8 (8452) 66-62-65</span>
+    <span>Саратов, ул. Соколовая, 320</span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   ДАННЫЕ КАТАЛОГА
+   Фото — реальные URL (Unsplash). Если изображение недоступно,
+   показывается градиентный плейсхолдер, сетка не ломается.
+   ============================================================ */
+const PRODUCTS = [
+  {
+    id:'p1', name:'Tikkurila Euro Power 7', brand:'Tikkurila', cat:'interior',
+    price:4890, spec:'2,7 л · моющаяся, матовая',
+    img:'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&q=80&auto=format&fit=crop',
+    g:['#e6e2d8','#c2b8a4']
+  },
+  {
+    id:'p2', name:'Tikkurila Harmony', brand:'Tikkurila', cat:'interior',
+    price:9750, spec:'9 л · матовая, стены и потолки',
+    img:'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80&auto=format&fit=crop',
+    g:['#dfe7e2','#a9c0b4']
+  },
+  {
+    id:'p3', name:'Dulux Diamond Matt', brand:'Dulux', cat:'interior',
+    price:6200, spec:'5 л · износостойкая, матовая',
+    img:'https://images.unsplash.com/photo-1615529182904-14819c35db37?w=800&q=80&auto=format&fit=crop',
+    g:['#e8e6ef','#b7b2cc']
+  },
+  {
+    id:'p4', name:'Caparol CapaSilan', brand:'Caparol', cat:'exterior',
+    price:12400, spec:'10 л · фасадная, атмосферостойкая',
+    img:'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80&auto=format&fit=crop',
+    g:['#e3e7ea','#9fb0bb']
+  },
+  {
+    id:'p5', name:'Текс Профи Фасад', brand:'Текс', cat:'exterior',
+    price:3150, spec:'9 л · фасадная, акриловая',
+    img:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80&auto=format&fit=crop',
+    g:['#ecebe4','#c6c0ab']
+  },
+  {
+    id:'p6', name:'Marshall Export 7', brand:'Marshall', cat:'interior',
+    price:2290, spec:'2,7 л · матовая',
+    img:'https://images.unsplash.com/photo-1596540058345-8b26b42c7f9e?w=800&q=80&auto=format&fit=crop',
+    g:['#e7e9e3','#b4bda9']
+  },
+  {
+    id:'p7', name:'ART-COLOR Deco', brand:'ART-COLOR', cat:'decorative',
+    price:5600, spec:'5 кг · декоративная штукатурка',
+    img:'https://images.unsplash.com/photo-1611021061285-16c871740cbd?w=800&q=80&auto=format&fit=crop',
+    g:['#eae0d6','#c8a98d']
+  },
+  {
+    id:'p8', name:'Венецианская штукатурка Arte', brand:'Arte', cat:'decorative',
+    price:7900, spec:'6 кг · венецианская',
+    img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop',
+    g:['#e9dedb','#bfa49c']
+  },
+  {
+    id:'p9', name:'Грунт Ceresit CT 16', brand:'Ceresit', cat:'primer',
+    price:1190, spec:'10 л · глубокого проникновения',
+    img:'https://images.unsplash.com/photo-1595514535215-9a5e0e8e04e6?w=800&q=80&auto=format&fit=crop',
+    g:['#e4e8e6','#a9b6b0']
+  },
+  {
+    id:'p10', name:'Грунт ART-COLOR Универсал', brand:'ART-COLOR', cat:'primer',
+    price:890, spec:'10 л · укрепляющий',
+    img:'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=800&q=80&auto=format&fit=crop',
+    g:['#e6e8e2','#b0b8a4']
+  },
+  {
+    id:'p11', name:'Лак Яхт Tikkurila', brand:'Tikkurila', cat:'varnish',
+    price:4450, spec:'2,5 л · для наружных работ',
+    img:'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&q=80&auto=format&fit=crop',
+    g:['#e8e3d6','#bfae8c']
+  },
+  {
+    id:'p12', name:'Эмаль ПФ-115', brand:'Текс', cat:'varnish',
+    price:620, spec:'1,9 кг · белая, глянцевая',
+    img:'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80&auto=format&fit=crop',
+    g:['#e9e9e9','#bdbdbd']
+  },
+  {
+    id:'p13', name:'Герметик акриловый', brand:'Makroflex', cat:'sealant',
+    price:290, spec:'310 мл · белый',
+    img:'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=800&q=80&auto=format&fit=crop',
+    g:['#e7e9ea','#b6bcbf']
+  },
+  {
+    id:'p14', name:'Клей для обоев Quelyd', brand:'Quelyd', cat:'sealant',
+    price:540, spec:'300 г · виниловый',
+    img:'https://images.unsplash.com/photo-1595514535215-9a5e0e8e04e6?w=800&q=80&auto=format&fit=crop',
+    g:['#ece7dd','#c9bda3']
+  },
+  {
+    id:'p15', name:'Валик малярный 250 мм', brand:'STAYER', cat:'tools',
+    price:480, spec:'250 мм · ворс 12 мм',
+    img:'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80&auto=format&fit=crop',
+    g:['#e4e6e7','#a8aeb1']
+  },
+  {
+    id:'p16', name:'Кисть флейц 100 мм', brand:'STAYER', cat:'tools',
+    price:260, spec:'100 мм · натуральная щетина',
+    img:'https://images.unsplash.com/photo-1596540058345-8b26b42c7f9e?w=800&q=80&auto=format&fit=crop',
+    g:['#eae7e0','#c0b6a4']
+  }
+];
+
+/* ============================================================
+   УТИЛИТЫ
+   ============================================================ */
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+const money = n => n.toLocaleString('ru-RU') + ' \u20BD';
+
+let toastTimer;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('is-open');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('is-open'), 2200);
+}
+
+/* ============================================================
+   СОСТОЯНИЕ
+   ============================================================ */
+const state = {cat:'all', q:'', sort:'pop'};
+const cart = new Map();
+const favorites = new Set();
+
+/* ============================================================
+   СЛОИ
+   ============================================================ */
+const overlay = $('#overlay');
+const cartDrawer = $('#cartDrawer');
+const mobileNav = $('#mobileNav');
+
+function lockScroll(lock){ document.body.style.overflow = lock ? 'hidden' : ''; }
+
+function openLayer(el){
+  el.classList.add('is-open');
+  el.setAttribute('aria-hidden','false');
+  overlay.classList.add('is-open');
+  lockScroll(true);
+  const focusable = $('button, a, input', el);
+  if(focusable) focusable.focus({preventScroll:true});
+}
+
+function closeAll(){
+  [cartDrawer, mobileNav].forEach(el => {
+    el.classList.remove('is-open');
+    el.setAttribute('aria-hidden','true');
+  });
+  overlay.classList.remove('is-open');
+  lockScroll(false);
+  $('#burger').setAttribute('aria-expanded','false');
+}
+
+overlay.addEventListener('click', closeAll);
+$$('[data-close]').forEach(b => b.addEventListener('click', closeAll));
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAll(); });
+
+$$('[data-open-cart]').forEach(b => b.addEventListener('click', () => {
+  renderCart();
+  openLayer(cartDrawer);
+}));
+
+$('#burger').addEventListener('click', function(){
+  openLayer(mobileNav);
+  this.setAttribute('aria-expanded','true');
+});
+
+$$('[data-nav]').forEach(a => a.addEventListener('click', closeAll));
+
+$('#searchToggle').addEventListener('click', () => {
+  document.getElementById('catalog').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => $('#searchInput').focus({preventScroll:true}), 300);
+});
+
+/* ============================================================
+   КАТАЛОГ
+   ============================================================ */
+const grid = $('#productGrid');
+
+function filtered(){
+  let list = PRODUCTS.slice();
+  if(state.cat !== 'all') list = list.filter(p => p.cat === state.cat);
+  if(state.q){
+    const q = state.q.toLowerCase();
+    list = list.filter(p => (p.name + ' ' + p.brand + ' ' + p.spec).toLowerCase().includes(q));
+  }
+  if(state.sort === 'asc') list.sort((a,b) => a.price - b.price);
+  if(state.sort === 'desc') list.sort((a,b) => b.price - a.price);
+  return list;
+}
+
+/* SVG-иконка "сердечко" для избранного */
+const heartSvg = `
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 20s-7.2-4.5-7.2-9.4A4 4 0 0 1 12 8a4 4 0 0 1 7.2 2.6C19.2 15.5 12 20 12 20z"/>
+  </svg>`;
+
+function cardHTML(p){
+  const isFav = favorites.has(p.id);
+  return `
+  <article class="card" data-id="${p.id}">
+    <div class="card__media">
+      <div class="ph" style="--g1:${p.g[0]};--g2:${p.g[1]}" aria-hidden="true"></div>
+      <img class="card__img"
+           src="${p.img}"
+           alt="${p.name}"
+           loading="lazy"
+           onerror="this.style.display='none'">
+      <button class="fav" type="button" data-fav="${p.id}"
+              aria-pressed="${isFav}" aria-label="В избранное: ${p.name}">
+        ${heartSvg}
+      </button>
+    </div>
+    <div class="card__body">
+      <p class="card__brand">${p.brand}</p>
+      <h3 class="card__name">${p.name}</h3>
+      <p class="card__spec">${p.spec}</p>
+      <div class="card__foot">
+        <span class="price">${money(p.price)}</span>
+        <button class="btn-add" type="button" data-add="${p.id}">В корзину</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderCatalog(){
+  const list = filtered();
+  if(!list.length){
+    grid.innerHTML = `<div class="empty">Ничего не найдено. Попробуйте изменить запрос или категорию.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(cardHTML).join('');
+}
+
+grid.addEventListener('click', e => {
+  const add = e.target.closest('[data-add]');
+  const fav = e.target.closest('[data-fav]');
+
+  if(add){
+    const id = add.dataset.add;
+    cart.set(id, (cart.get(id) || 0) + 1);
+    updateBadge();
+    toast('Товар добавлен в корзину');
+    const old = add.textContent;
+    add.textContent = 'Добавлено';
+    setTimeout(() => { add.textContent = old; }, 1000);
+    return;
+  }
+  if(fav){
+    const id = fav.dataset.fav;
+    if(favorites.has(id)){ favorites.delete(id); fav.setAttribute('aria-pressed','false'); }
+    else { favorites.add(id); fav.setAttribute('aria-pressed','true'); toast('В избранном'); }
+  }
+});
+
+/* ============================================================
+   ФИЛЬТРЫ
+   ============================================================ */
+const chips = $('#catChips');
+chips.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  state.cat = chip.dataset.cat;
+  $$('.chip', chips).forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+  renderCatalog();
+});
+
+$$('[data-cat]').forEach(el => {
+  if(el.classList.contains('chip')) return;
+  el.addEventListener('click', () => {
+    const chip = $(`.chip[data-cat="${el.dataset.cat}"]`, chips);
+    if(chip) chip.click();
+  });
+});
+
+$('#searchInput').addEventListener('input', e => {
+  state.q = e.target.value.trim();
+  renderCatalog();
+});
+
+$('#sortSelect').addEventListener('change', e => {
+  state.sort = e.target.value;
+  renderCatalog();
+});
+
+/* ============================================================
+   КОРЗИНА
+   ============================================================ */
+const badge = $('#cartBadge');
+const cartBody = $('#cartBody');
+const cartFoot = $('#cartFoot');
+const FREE = 3000;
+
+function updateBadge(){
+  const total = [...cart.values()].reduce((s,q) => s+q, 0);
+  badge.textContent = total;
+  badge.classList.toggle('is-visible', total > 0);
+}
+
+function renderCart(){
+  const items = [...cart.entries()]
+    .map(([id,qty]) => {
+      const p = PRODUCTS.find(x => x.id === id);
+      return p ? {...p, qty} : null;
+    }).filter(Boolean);
+
+  if(!items.length){
+    cartBody.innerHTML = `<p class="cart-empty">Корзина пуста</p>`;
+    cartFoot.innerHTML = ``;
+    return;
+  }
+
+  cartBody.innerHTML = items.map(p => `
+    <div class="cart-item">
+      <div class="cart-item__thumb">
+        <div class="ph" style="--g1:${p.g[0]};--g2:${p.g[1]}" aria-hidden="true"></div>
+        <img src="${p.img}" alt="" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div>
+        <p class="cart-item__name">${p.name}</p>
+        <p class="cart-item__spec">${p.spec}</p>
+        <div class="qty">
+          <button type="button" data-dec="${p.id}" aria-label="Уменьшить">−</button>
+          <span>${p.qty}</span>
+          <button type="button" data-inc="${p.id}" aria-label="Увеличить">+</button>
+        </div>
+        <button class="cart-item__remove" type="button" data-remove="${p.id}">Удалить</button>
+      </div>
+      <div class="cart-item__price">${money(p.price * p.qty)}</div>
+    </div>
+  `).join('');
+
+  const total = items.reduce((s,p) => s + p.price * p.qty, 0);
+  const free = total >= FREE;
+
+  cartFoot.innerHTML = `
+    <div class="cart-sum"><span>Итого</span><strong>${money(total)}</strong></div>
+    <p class="cart-ship">${free ? 'Доставка по Саратову — бесплатно' : 'До бесплатной доставки: ' + money(FREE - total)}</p>
+    <button class="btn-checkout" type="button" id="checkoutBtn">Оформить заказ</button>
+  `;
+
+  $('#checkoutBtn').addEventListener('click', () => toast('Демо-режим: оформление недоступно'));
+}
+
+cartDrawer.addEventListener('click', e => {
+  const inc = e.target.closest('[data-inc]');
+  const dec = e.target.closest('[data-dec]');
+  const rem = e.target.closest('[data-remove]');
+  if(inc){ const id = inc.dataset.inc; cart.set(id, cart.get(id) + 1); updateBadge(); renderCart(); }
+  if(dec){ const id = dec.dataset.dec; const q = cart.get(id) - 1; if(q <= 0) cart.delete(id); else cart.set(id, q); updateBadge(); renderCart(); }
+  if(rem){ cart.delete(rem.dataset.remove); updateBadge(); renderCart(); }
+});
+
+/* ============================================================
+   ИНИЦИАЛИЗАЦИЯ
+   ============================================================ */
+$('#year').textContent = new Date().getFullYear();
+updateBadge();
+renderCatalog();
+</script>
+</body>
+</html>
